@@ -1,4 +1,4 @@
-# NEXUS — Simple AI Infrastructure Monitor
+# NEXUS — AI Infrastructure Monitor
 
 Bright React SaaS dashboard + **ultra-minimal 2-file Python backend** (`app.py` + `ml.py`).
 
