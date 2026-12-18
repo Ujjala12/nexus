@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  NEXUS Design System — Bright Light Mode (default) + Dark Mode
+  RGB triplets let Tailwind use opacity helpers like bg-surface/80.
+*/
+@layer base {
+  :root {
+    --color-canvas: 244 247 252;      /* bright airy blue-white */
+    --color-surface: 255 255 255;     /* crisp white cards */
+    --color-elevated: 238 242 248;    /* soft tinted control bg */
+    --color-line: 222 230 242;        /* gentle cool border */
+    --color-text: 15 23 42;           /* crisp slate-900 */
+    --color-text-muted: 71 85 105;    /* slate-600 */
+    --color-text-subtle: 100 116 139; /* slate-500 */
+
+    --color-healthy-soft: 209 250 229;
+    --color-warning-soft: 254 243 199;
+    --color-critical-soft: 254 226 226;
+    --color-info-soft: 219 234 254;
+  }
+
+  .dark {
+    --color-canvas: 11 15 25;
+    --color-surface: 17 24 39;
+    --color-elevated: 26 35 52;
+    --color-line: 39 51 73;
+    --color-text: 241 245 249;
+    --color-text-muted: 148 163 184;
+    --color-text-subtle: 100 116 139;
+
+    --color-healthy-soft: 6 78 59;
+    --color-warning-soft: 120 53 15;
+    --color-critical-soft: 127 29 29;
+    --color-info-soft: 30 58 138;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-content transition-colors duration-200;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-info ring-offset-2 ring-offset-canvas;
+  }
+}
+
+@layer components {
+  .nexus-card {
+    @apply bg-surface border border-line rounded-2xl shadow-sm transition-all duration-200;
+  }
+
+  .nexus-input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2 text-sm text-content
+           placeholder:text-content-subtle focus:border-info focus:outline-none focus:ring-2
+           focus:ring-info/25 transition-colors;
+  }
+
+  .nexus-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .nexus-btn-primary {
+    @apply nexus-btn bg-blue-600 text-white hover:bg-blue-700 shadow-sm active:scale-[0.98];
+  }
+
+  .nexus-btn-secondary {
+    @apply nexus-btn bg-surface text-content border border-line hover:bg-elevated active:scale-[0.98];
+  }
+
+  .nexus-btn-danger {
+    @apply nexus-btn bg-critical text-white hover:bg-red-600 active:scale-[0.98];
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-line));
+  border-radius: 9999px;
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
